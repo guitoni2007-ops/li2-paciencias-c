@@ -1,79 +1,74 @@
-# 🃏 Motor de Jogos de Paciência (Solitaire Engine) -  Laboratórios de Informática II
+# Motor de Jogos de Paciência — Laboratórios de Informática II
 
 [![Linguagem](https://img.shields.io/badge/Linguagem-C-00599C?style=for-the-badge&logo=c&logoColor=white)](https://en.cppreference.com/w/c)
-[![Gráficos](https://img.shields.io/badge/Gráficos-Terminal%20%2F%20CLI-lightgrey?style=for-the-badge)](https://en.wikipedia.org/wiki/Command-line_interface)
+[![Interface](https://img.shields.io/badge/Interface-Terminal%20%2F%20CLI-lightgrey?style=for-the-badge)](https://en.wikipedia.org/wiki/Command-line_interface)
 
 ---
 
-## 📌 Sobre o Projeto
-Desenvolvimento de um motor de jogo em C capaz de interpretar uma Linguagem de Domínio Específico (DSL) em ficheiros ASCII (`.paciencia`) para carregar, validar e jogar diferentes variantes de Paciência (como Golf, Simple Simon, FreeCell e Klondike).
+## Sobre o Projeto
 
-O projeto inclui um interpretador de regras, interface em linha de comandos (CLI), suporte para Save/Load, funcionalidade de Undo (voltar atrás) e validação automática de movimentos e condições de vitória.
-
----
-
-## 🛠️ Principais Funcionalidades
-* **Interpretador de DSL:** Parser dinâmico que lê ficheiros de configuração com a definição de baralhos, pilhas de cartas, restrições de movimento (MOV) e movimentações automáticas (AUTO).
-* **Gestão de Estado de Jogo:** Motor para execução das jogadas, suporte a histórico para Undo e persistência de dados (Save/Load).
-* **Validação de Regras:** Verificação rigorosa de naipes, cores, ordenação ascendente/descendente e capacidades das pilhas.
-* **Interface CLI:** Interface em terminal interativa e separada da lógica de jogo.
+Motor de jogo em **C** desenvolvido no âmbito da unidade curricular de **Laboratórios de Informática II** (1º Ano, 2º Semestre — Universidade do Minho), capaz de interpretar uma Linguagem de Domínio Específico (DSL) em ficheiros ASCII (`.paciencia`) para carregar, validar e jogar múltiplas variantes de jogos de Paciência (como *Golf*, *Simple Simon*, *FreeCell* e *Klondike*).
 
 ---
 
-## ⚙️ Engenharia de Software & Boas Práticas
-O projeto foi desenvolvido seguindo métricas rigorosas de qualidade de código:
+## Principais Funcionalidades
 
-* **Arquitetura Modular:** Separação estrita entre a camada de Lógica do Jogo e a Interface.
-* **Testes Unitários:** Testes da lógica do programa implementados com a biblioteca CUnit.
-* **Métricas de Qualidade (pmccabe):**
-  * Complexidade ciclomática <= 10 por função.
+* **Interpretador de DSL:** *Parser* dinâmico para leitura de baralhos, pilhas de cartas, regras de movimento (`MOV`) e movimentações automáticas (`AUTO`).
+* **Gestão de Estado:** Execução de jogadas, histórico para *Undo* (anular jogada) e persistência de estado (*Save/Load*).
+* **Validação de Regras:** Verificação estrita de naipes, cores, sequências ascendentes/descendentes e limites de capacidade das pilhas.
+* **Interface em Terminal (CLI):** Camada de apresentação desacoplada da lógica de jogo.
+
+---
+
+## Engenharia de Software e Qualidade de Código
+
+* **Arquitetura Modular:** Separação rigorosa entre a camada de lógica de jogo e a interface de utilizador.
+* **Testes Unitários:** Suíte de testes implementada com a biblioteca `CUnit`.
+* **Métricas de Qualidade (`pmccabe`):**
+  * Complexidade ciclomática $\le 10$ por função.
   * Máximo de 15 instruções por função.
-  * Zero utilização de variáveis globais.
-  * Ausência de instruções de salto não estruturado (`goto`, `break`, `continue`).
+  * Ausência de variáveis globais.
+  * Ausência de saltos não estruturados (`goto`, `break`, `continue`).
 
 ---
 
-## 🚀 Como Compilar e Executar
+## Requisitos e Execução
 
-### 📋 Pré-requisitos (Ubuntu / Linux)
-Antes de compilar, garante que tens o compilador de C, o `make` e a biblioteca `CUnit` instalados:
+### Pré-requisitos (Linux — Ubuntu / Debian)
 
 ```bash
 sudo apt update
-sudo apt install build-essential libcunit-dev
+sudo apt install -y build-essential libcunit-dev
 ```
 
-> 💡 **Nota:** Se queres apenas jogar a versão final com todas as funcionalidades (DSL, Save/Load e Undo), avança diretamente para a **Fase 3**. As Fases 1 e 2 estão no repositório como registo histórico do desenvolvimento.
+### Clonar o Repositório
 
----
-
-### 📦 Passos para Execução
-
-1. **Clonar o repositório:**
 ```bash
-git clone [https://github.com/guitoni2007-ops/li2-paciencias-c.git](https://github.com/guitoni2007-ops/li2-paciencias-c.git)
+git clone https://github.com/guitoni2007-ops/li2-paciencias-c.git
 cd li2-paciencias-c
 ```
 
-2. **Navegar para a fase pretendida:**
+### Compilar e Executar por Fase
 
-* **Fase 1 (Lógica Inicial & Modelo de Cartas):**
-```bash
-cd 1fase_projetoLI2
-make
-./golf
-```
+> **Nota:** Para jogar a versão final completa (interpretador DSL, *Save/Load*, *Undo* e testes `CUnit`), utiliza diretamente a **Fase 3**. As Fases 1 e 2 preservam o histórico evolutivo do desenvolvimento.
 
-* **Fase 2 (Motor de Regras & Interface CLI):**
-```bash
-cd 2fase_projetoLI2
-make
-./simon
-```
+* **Fase 1 (Modelo de Cartas e Lógica Inicial):**
+  ```bash
+  cd 1fase_projetoLI2
+  make
+  ./golf
+  ```
 
-* **Fase 3 (Versão Final: Interpretador DSL, Save/Load & Testes CUnit):**
-```bash
-cd 3fase_projetoLI2
-make
-./jogo_paciencias
-```
+* **Fase 2 (Motor de Regras e Interface CLI):**
+  ```bash
+  cd 2fase_projetoLI2
+  make
+  ./simon
+  ```
+
+* **Fase 3 (Versão Final — Interpretador DSL, Save/Load e Testes CUnit):**
+  ```bash
+  cd 3fase_projetoLI2
+  make
+  ./jogo_paciencias
+  ```
